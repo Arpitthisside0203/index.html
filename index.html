@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cre8Now — India's real-time creative marketplace. Book verified photographers, videographers, drone operators & designers in Dehradun, Uttarakhand. Instant booking, escrow-protected.">
+<meta name="keywords" content="photographer dehradun, videographer uttarakhand, creative marketplace india, book creative professional, freelance photographer">
+<meta property="og:title" content="Cre8Now — Book Creatives. Instantly.">
+<meta property="og:description" content="Real-time availability marketplace for creative professionals in Uttarakhand.">
+<meta property="og:type" content="website">
+<title>Cre8Now — Book Creatives. Instantly.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;600;700;800;900&family=Instrument+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS & RESET
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette — deep obsidian base, neon citrus accent */
+  --void:     #06060a;
+  --ink:      #0d0d14;
+  --ink-2:    #141420;
+  --ink-3:    #1c1c2a;
+  --ink-4:    #252536;
+  --ink-5:    #32324a;
+  --mid:      #72728a;
+  --pale:     #a8a8c0;
+  --mist:     #d0d0e0;
+  --paper:    #f0efea;
+  --cream:    #f8f7f2;
+  --white:    #fefefe;
+
+  --accent:   #c8f542;   /* neon lime — kept from original, elevated */
+  --accent-2: #ffe566;   /* warm gold for secondary accents */
+  --live:     #30d87a;
+  --warn:     #f5a623;
+  --danger:   #f04438;
+  --info:     #6c8eff;
+
+  /* Typography */
+  --font-display: 'Clash Display', 'Cabinet Grotesk', sans-serif;
+  --font-body:    'Cabinet Grotesk', sans-serif;
+  --font-mono:    'Instrument Mono', monospace;
+
+  /* Spacing scale */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* Border radius */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.2);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 0 1px rgba(200,245,66,0.2), 0 8px 32px rgba(200,245,66,0.12);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Container */
+  --max-w: 1280px;
+  --pad: clamp(20px, 5vw, 60px);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* ─────────────────────────────────────────────
+   CUSTOM CURSOR (desktop only)
+───────────────────────────────────────────── */
+@media (hover: hover) {
+  body { cursor: none; }
+  #cursor {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s var(--ease), height 0.25s var(--ease), opacity 0.2s;
+    mix-blend-mode: exclusion;
+  }
+  #cursor-ring {
+    position: fixed; width: 32px; height: 32px;
+    border: 1.5px solid rgba(200,245,66,0.5);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s;
+  }
+  body.cursor-hover #cursor { width: 44px; height: 44px; opacity: 0.8; }
+  body.cursor-hover #cursor-ring { opacity: 0; }
+  a, button, [onclick], .creator-tile, .browse-card { cursor: none; }
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 2px; }
+
+/* ─────────────────────────────────────────────
+   PAGE SYSTEM
+───────────────────────────────────────────── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─────────────────────────────────────────────
+   NOISE TEXTURE OVERLAY
+───────────────────────────────────────────── */
+.noise {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ─────────────────────────────────────────────
+   GRID BACKGROUND
+───────────────────────────────────────────── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* ─────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad);
+}
+nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(13,13,20,0.88);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+
+.nav-logo {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.nav-logo em { color: var(--accent); font-style: normal; }
+
+.nav-center {
+  position: relative; z-index: 1;
+  display: flex; gap: 4px; align-items: center;
+}
+.nav-center a {
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 500;
+  color: var(--pale);
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-center a:hover, .nav-center a.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.07);
+}
+
+.nav-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Hamburger — mobile */
+.nav-hamburger {
+  display: none;
+  position: relative; z-index: 1;
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 5px;
+  border-radius: var(--r-md);
+  transition: background 0.2s;
+}
+.nav-hamburger:hover { background: rgba(255,255,255,0.06); }
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--white); border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.nav-drawer {
+  display: none;
+  position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+  background: rgba(13,13,20,0.97);
+  backdrop-filter: blur(24px);
+  z-index: 490;
+  padding: var(--sp-8) var(--pad);
+  flex-direction: column; gap: var(--sp-2);
+  overflow-y: auto;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 600;
+  color: var(--pale);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: color 0.2s;
+}
+.nav-drawer a:hover, .nav-drawer a.active { color: var(--accent); }
+.nav-drawer-actions {
+  margin-top: var(--sp-8);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+}
+
+/* Live indicator */
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--live);
+  background: rgba(48,216,122,0.1);
+  border: 1px solid rgba(48,216,122,0.2);
+  padding: 5px 10px; border-radius: var(--r-full);
+  white-space: nowrap;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--live);
+  animation: pulse-live 1.8s infinite;
+}
+@keyframes pulse-live {
+  0%,100% { box-shadow: 0 0 0 0 rgba(48,216,122,0.5); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+  position: relative; overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:hover::before { opacity: 1; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--void);
+  box-shadow: 0 1px 3px rgba(200,245,66,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.btn-primary:hover {
+  background: #d4ff55;
+  box-shadow: 0 4px 16px rgba(200,245,66,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid rgba(13,13,20,0.25);
+}
+.btn-outline-dark:hover {
+  background: var(--ink);
+  color: var(--accent);
+}
+
+.btn-dark {
+  background: var(--void);
+  color: var(--accent);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.btn-dark:hover { background: var(--ink-2); }
+
+.btn-lg { font-size: 16px; font-weight: 700; padding: 14px 28px; border-radius: var(--r-lg); }
+.btn-sm { font-size: 12px; padding: 7px 14px; border-radius: var(--r-sm); }
+.btn-full { width: 100%; }
+
+/* ─────────────────────────────────────────────
+   STATUS CHIPS
+───────────────────────────────────────────── */
+.status-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: var(--r-full);
+}
+.status-available { background: rgba(48,216,122,0.12); color: var(--live); border: 1px solid rgba(48,216,122,0.25); }
+.status-busy { background: rgba(245,166,35,0.12); color: var(--warn); border: 1px solid rgba(245,166,35,0.25); }
+.status-full { background: rgba(255,255,255,0.05); color: var(--mid); border: 1px solid rgba(255,255,255,0.1); }
+
+/* ─────────────────────────────────────────────
+   SECTION PRIMITIVES
+───────────────────────────────────────────── */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad); }
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: var(--sp-3);
+  display: flex; align-items: center; gap: 8px;
+}
+.section-eyebrow::before {
+  content: ''; display: block;
+  width: 20px; height: 1px; background: var(--mid);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 700; line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.section-title .accent { color: var(--accent); }
+.section-title.dark { color: var(--ink); }
+.section-subtitle {
+  font-size: 17px; color: var(--pale); line-height: 1.65;
+  max-width: 480px; margin-top: var(--sp-4);
+}
+.section-subtitle.dark { color: var(--mid); }
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: translateX(-16px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes scaleIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.animate-in { animation: fadeUp 0.7s var(--ease) both; }
+.animate-in.d1 { animation-delay: 0.1s; }
+.animate-in.d2 { animation-delay: 0.2s; }
+.animate-in.d3 { animation-delay: 0.35s; }
+.animate-in.d4 { animation-delay: 0.5s; }
+
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────────────
+   PAGE HOME — HERO
+───────────────────────────────────────────── */
+#page-home { background: var(--ink); }
+
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* Gradient orb */
+.hero::before {
+  content: '';
+  position: absolute; top: -20%; left: 30%; right: -10%;
+  height: 70%;
+  background: radial-gradient(ellipse at 60% 40%,
+    rgba(200,245,66,0.08) 0%,
+    rgba(108,142,255,0.05) 40%,
+    transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.hero::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,245,66,0.3), transparent);
+}
+
+.hero-bg-word {
+  position: absolute; right: -0.06em; bottom: -0.08em;
+  font-family: var(--font-display);
+  font-size: clamp(140px, 19vw, 280px);
+  font-weight: 700; line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+  pointer-events: none; user-select: none; z-index: 0;
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 100px var(--pad) 64px;
+}
+
+.hero-meta {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.hero-location {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--mid);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero-separator { width: 1px; height: 16px; background: rgba(255,255,255,0.12); }
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 9.5vw, 152px);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 40px;
+}
+.hero-heading .line-fill { color: var(--accent); }
+.hero-heading .line-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.4);
+}
+
+.hero-footer {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+}
+.hero-description {
+  font-size: clamp(15px, 1.5vw, 17px);
+  color: var(--pale); line-height: 1.7;
+  max-width: 380px; font-weight: 400;
+}
+.hero-ctas { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+/* Trust row below hero */
+.hero-trust-row {
+  display: flex; align-items: center; gap: 6px; margin-top: 24px;
+  flex-wrap: wrap;
+}
+.trust-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--mid);
+  letter-spacing: 0.04em;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 5px 10px; border-radius: var(--r-full);
+}
+.trust-badge-icon { color: var(--accent); font-size: 11px; }
+.trust-dot { width: 3px; height: 3px; background: rgba(255,255,255,0.15); border-radius: 50%; }
+
+/* ─────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────── */
+.marquee-wrap {
+  position: relative; z-index: 2;
+  overflow: hidden;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(200,245,66,0.025);
+}
+.marquee-track {
+  display: flex;
+  animation: marq 24s linear infinite;
+  will-change: transform;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 0 32px;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-5); white-space: nowrap;
+}
+.marquee-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────
+   STATS STRIP
+───────────────────────────────────────────── */
+.stats-strip {
+  position: relative; z-index: 1;
+  background: var(--paper);
+  padding: var(--sp-16) var(--pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  padding: 0 var(--sp-10);
+  border-right: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 700;
+  line-height: 1; letter-spacing: -0.03em;
+  color: var(--ink); margin-bottom: 6px;
+}
+.stat-number sub {
+  font-size: 0.45em; font-weight: 600;
+  vertical-align: bottom; letter-spacing: 0;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--mid);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────
+   FEATURED STRIP (HOME)
+───────────────────────────────────────────── */
+.featured-strip {
+  background: var(--ink);
+  padding: var(--sp-24) var(--pad);
+}
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: var(--sp-16); gap: 20px; flex-wrap: wrap;
+}
+
+/* Creator tile grid */
+.creators-grid-home {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3px;
+}
+
+.creator-tile {
+  position: relative; overflow: hidden;
+  background: var(--ink-3);
+  border-radius: var(--r-md);
+  transition: transform 0.35s var(--ease);
+}
+.creator-tile:hover { transform: scale(1.005); z-index: 2; }
+.creator-tile:first-child { grid-row: span 2; border-radius: var(--r-lg); }
+
+.creator-tile-inner {
+  aspect-ratio: 3/4;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--sp-6); position: relative;
+}
+.creator-tile:first-child .creator-tile-inner { aspect-ratio: unset; height: 100%; padding: var(--sp-8); }
+
+.tile-avatar-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(60px, 6vw, 96px);
+  font-weight: 700; letter-spacing: -0.04em;
+  opacity: 0.12;
+  transition: opacity 0.4s, transform 0.6s var(--ease);
+  pointer-events: none;
+}
+.creator-tile:hover .tile-avatar-bg { opacity: 0.06; transform: scale(1.08); }
+
+.tile-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(6,6,10,0.88) 75%, var(--void) 100%);
+}
+
+.tile-content { position: relative; z-index: 2; }
+
+.tile-action {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.creator-tile:hover .tile-action { opacity: 1; transform: translateY(0); }
+
+.tile-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 700; line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--white); margin-bottom: 2px;
+}
+.creator-tile:first-child .tile-name { font-size: clamp(36px, 4vw, 52px); }
+
+.tile-role {
+  font-family: var(--font-mono);
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  margin-bottom: 12px; letter-spacing: 0.04em;
+}
+
+.tile-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px;
+}
+.tile-price {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  color: var(--accent); letter-spacing: -0.01em;
+}
+.tile-rating {
+  font-family: var(--font-mono);
+  font-size: 11px; color: rgba(255,255,255,0.45);
+}
+
+.avail-mini {
+  display: flex; gap: 5px; margin-top: 12px;
+}
+.avail-day {
+  min-width: 30px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5px 4px;
+  border-radius: var(--r-sm); gap: 2px;
+  font-family: var(--font-mono); font-size: 9px;
+}
+.avail-day.av { background: rgba(48,216,122,0.12); color: var(--live); border: 1px solid rgba(48,216,122,0.2); }
+.avail-day.na { background: rgba(255,255,255,0.04); color: var(--ink-5); border: 1px solid rgba(255,255,255,0.05); }
+
+/* ─────────────────────────────────────────────
+   TESTIMONIALS (HOME)
+───────────────────────────────────────────── */
+.testimonials-section {
+  background: var(--ink-2);
+  padding: var(--sp-20) var(--pad);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4); margin-top: var(--sp-12);
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+.testimonial-card:hover {
+  background: rgba(255,255,255,0.055);
+  border-color: rgba(200,245,66,0.15);
+}
+.testimonial-stars {
+  display: flex; gap: 3px; margin-bottom: var(--sp-4);
+  color: var(--accent); font-size: 13px;
+}
+.testimonial-quote {
+  font-size: 15px; color: var(--mist);
+  line-height: 1.65; margin-bottom: var(--sp-5);
+  font-weight: 400;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.testimonial-avatar {
+  width: 36px; height: 36px; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.testimonial-name { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.2; }
+.testimonial-meta { font-family: var(--font-mono); font-size: 10px; color: var(--mid); margin-top: 2px; }
+
+/* ─────────────────────────────────────────────
+   CTA BLOCK
+───────────────────────────────────────────── */
+.cta-block {
+  background: var(--accent);
+  padding: var(--sp-20) var(--pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  flex-wrap: wrap;
+}
+.cta-block-heading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 700; line-height: 1; letter-spacing: -0.025em;
+  color: var(--void);
+}
+.cta-block-sub {
+  font-size: 16px; color: rgba(6,6,10,0.6);
+  margin-top: 10px; max-width: 380px; line-height: 1.6;
+}
+.cta-block-right { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
+
+/* ─────────────────────────────────────────────
+   PAGE BROWSE
+───────────────────────────────────────────── */
+#page-browse { background: var(--paper); }
+
+.browse-hero {
+  background: var(--ink);
+  padding: clamp(100px, 14vw, 140px) var(--pad) var(--sp-10);
+}
+.browse-heading {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7.5vw, 112px);
+  font-weight: 700; line-height: 0.92; letter-spacing: -0.03em;
+  color: var(--white); margin-bottom: var(--sp-8);
+}
+.browse-heading .accent { color: var(--accent); }
+
+/* Search bar */
+.browse-search-row {
+  display: flex; gap: 10px; margin-bottom: var(--sp-5);
+  flex-wrap: wrap;
+}
+.search-input-wrap {
+  flex: 1; min-width: 260px;
+  position: relative;
+}
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--mid); pointer-events: none;
+}
+.search-input {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-md);
+  padding: 12px 14px 12px 42px;
+  font-size: 14px; color: var(--white);
+  outline: none; transition: border-color 0.2s, background 0.2s;
+}
+.search-input::placeholder { color: var(--mid); }
+.search-input:focus { border-color: rgba(200,245,66,0.4); background: rgba(255,255,255,0.08); }
+
+/* Filter bar */
+.filter-bar {
+  display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 500;
+  padding: 7px 16px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--pale); background: transparent;
+  transition: all 0.2s;
+}
+.filter-chip:hover { background: rgba(255,255,255,0.07); color: var(--white); }
+.filter-chip.active {
+  background: var(--accent); border-color: var(--accent); color: var(--void);
+  font-weight: 700;
+}
+.filter-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+
+/* Browse grid */
+.browse-body { padding: var(--sp-16) var(--pad); }
+
+.browse-grid-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--sp-6); flex-wrap: wrap; gap: 12px;
+}
+.browse-count {
+  font-family: var(--font-mono);
+  font-size: 12px; color: var(--mid); letter-spacing: 0.04em;
+}
+.browse-sort {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--mid); background: none; border: none;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.browse-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  position: relative;
+}
+.browse-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.browse-thumb {
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.browse-thumb-initials {
+  font-family: var(--font-display);
+  font-size: 72px; font-weight: 700;
+  letter-spacing: -0.04em; opacity: 0.85;
+}
+.browse-thumb-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.18) 100%);
+}
+.browse-thumb-status {
+  position: absolute; top: 12px; left: 12px;
+}
+
+.browse-card-body { padding: 18px 20px 20px; }
+
+.browse-card-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 10px; gap: 8px;
+}
+.browse-card-name {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--ink); line-height: 1.1;
+}
+.browse-card-role {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--mid);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+.browse-card-rating {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--mid);
+  white-space: nowrap; flex-shrink: 0;
+}
+.browse-card-rating .star { color: var(--accent); font-size: 13px; }
+.browse-card-rating strong { color: var(--ink); font-size: 13px; }
+
+.browse-tags {
+  display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.browse-tag {
+  font-family: var(--font-mono);
+  font-size: 10px; padding: 3px 9px;
+  border: 1px solid rgba(0,0,0,0.1); color: var(--mid);
+  border-radius: var(--r-full); letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.browse-card:hover .browse-tag { border-color: rgba(0,0,0,0.15); color: var(--ink); }
+
+.browse-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.browse-price {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.browse-price span {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 400;
+  color: var(--mid); letter-spacing: 0;
+}
+.browse-jobs {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--mid); letter-spacing: 0.04em;
+}
+.browse-book-btn {
+  width: 100%; margin-top: 14px;
+}
+
+/* Empty state */
+.browse-empty {
+  grid-column: 1/-1;
+  padding: var(--sp-20);
+  text-align: center;
+  color: var(--mid);
+}
+.browse-empty-icon {
+  font-size: 48px; margin-bottom: 16px; opacity: 0.5;
+}
+
+/* ─────────────────────────────────────────────
+   PAGE PROFILE
+───────────────────────────────────────────── */
+#page-profile { background: var(--ink); }
+
+.profile-hero {
+  padding: 100px var(--pad) 56px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px; align-items: end;
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+
+.profile-name-display {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7.5vw, 110px);
+  font-weight: 700; line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--white); margin: 20px 0 14px;
+}
+.profile-role-location {
+  font-family: var(--font-mono);
+  font-size: 13px; color: var(--mid);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.profile-bio {
+  font-size: 16px; color: var(--pale); line-height: 1.7;
+  max-width: 480px; font-weight: 400;
+}
+
+/* Profile right panel */
+.profile-panel {
+  background: var(--ink-2);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.profile-metrics {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: rgba(255,255,255,0.055);
+}
+.profile-metric {
+  background: var(--ink-2);
+  padding: 20px; position: relative;
+}
+.profile-metric-label {
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--mid);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.profile-metric-val {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700;
+  color: var(--white); letter-spacing: -0.02em;
+}
+.profile-metric-val.accent { color: var(--accent); }
+.profile-panel-cta { padding: 20px; }
+
+/* Calendar */
+.cal-section {
+  padding: var(--sp-16) var(--pad);
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-6); }
+.cal-title {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--white);
+}
+.cal-subtitle { font-family: var(--font-mono); font-size: 11px; color: var(--mid); }
+.cal-legend { display: flex; gap: 16px; }
+.cal-legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--mid);
+}
+.cal-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  margin-bottom: 20px;
+}
+.cal-head {
+  font-family: var(--font-mono); font-size: 10px; color: var(--mid);
+  text-align: center; padding: 8px 0; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono); font-size: 13px;
+  transition: all 0.2s; border: 1px solid transparent;
+}
+.cal-cell.available {
+  background: rgba(48,216,122,0.08); color: var(--live);
+  border-color: rgba(48,216,122,0.15);
+}
+.cal-cell.available:hover { background: var(--live); color: var(--void); cursor: pointer; }
+.cal-cell.booked { background: rgba(255,255,255,0.03); color: var(--ink-5); }
+.cal-cell.today { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.cal-cell.empty { border: none; }
+
+/* Portfolio */
+.portfolio-section { padding: var(--sp-16) var(--pad); }
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  margin-top: var(--sp-8);
+}
+.portfolio-item {
+  aspect-ratio: 4/3; background: var(--ink-3);
+  position: relative; overflow: hidden; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+}
+.portfolio-label {
+  font-family: var(--font-display);
+  font-size: 52px; font-weight: 700;
+  color: rgba(255,255,255,0.05); letter-spacing: -0.04em;
+}
+.portfolio-hover {
+  position: absolute; inset: 0;
+  background: rgba(200,245,66,0.88);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+}
+.portfolio-item:hover .portfolio-hover { opacity: 1; }
+.portfolio-hover-text {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 700;
+  color: var(--void); letter-spacing: 0.02em;
+}
+
+/* Booking panel */
+.booking-section {
+  background: var(--paper);
+  padding: var(--sp-16) var(--pad);
+}
+.booking-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: var(--sp-10);
+}
+.booking-form {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; max-width: 740px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: span 2; }
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--mid);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.form-input {
+  background: var(--white);
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-family: var(--font-body); font-size: 15px; color: var(--ink);
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.form-input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(13,13,20,0.06);
+}
+.form-input::placeholder { color: rgba(0,0,0,0.3); }
+textarea.form-input { resize: vertical; min-height: 100px; }
+select.form-input { appearance: none; -webkit-appearance: none; }
+
+/* ─────────────────────────────────────────────
+   PAGE HOW IT WORKS
+───────────────────────────────────────────── */
+#page-how { background: var(--ink); }
+
+.how-hero {
+  padding: clamp(100px, 14vw, 140px) var(--pad) var(--sp-16);
+}
+.how-hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10.5vw, 160px);
+  font-weight: 700; line-height: 0.9; letter-spacing: -0.035em;
+  color: var(--white);
+}
+.how-hero-heading .stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+}
+.how-hero-heading .accent { color: var(--accent); }
+
+.steps-section {
+  border-top: 1px solid rgba(255,255,255,0.055);
+}
+.step-row {
+  display: grid; grid-template-columns: 72px 1fr 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+  min-height: 200px;
+  transition: background 0.3s;
+}
+.step-row:hover { background: rgba(255,255,255,0.018); }
+
+.step-num-col {
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: var(--sp-10);
+  border-right: 1px solid rgba(255,255,255,0.055);
+}
+.step-num {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700; color: var(--ink-5);
+  letter-spacing: 0.08em;
+  transition: color 0.3s;
+}
+.step-row:hover .step-num { color: var(--accent); }
+
+.step-content {
+  padding: var(--sp-10) var(--sp-12);
+  border-right: 1px solid rgba(255,255,255,0.055);
+}
+.step-name {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--white); line-height: 1; margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 15px; color: var(--pale);
+  line-height: 1.7; max-width: 360px;
+}
+
+.step-visual {
+  padding: var(--sp-10);
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.step-icon-box {
+  width: 72px; height: 72px;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-5);
+  transition: border-color 0.3s, color 0.3s;
+}
+.step-row:hover .step-icon-box { border-color: var(--accent); color: var(--accent); }
+
+/* Why section */
+.why-section {
+  background: var(--paper);
+  padding: var(--sp-20) var(--pad);
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 4px; margin-top: var(--sp-12);
+}
+.why-card {
+  padding: var(--sp-10);
+  border-radius: var(--r-lg);
+  transition: transform 0.25s;
+}
+.why-card:hover { transform: translateY(-3px); }
+.why-card.light { background: var(--white); border: 1px solid rgba(0,0,0,0.06); box-shadow: var(--shadow-sm); }
+.why-card.dark { background: var(--ink); border: 1px solid rgba(255,255,255,0.04); }
+.why-word {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.why-card.light .why-word { color: var(--ink); }
+.why-card.dark .why-word { color: var(--accent); }
+.why-desc {
+  font-size: 14px; line-height: 1.7;
+}
+.why-card.light .why-desc { color: var(--mid); }
+.why-card.dark .why-desc { color: var(--pale); }
+
+/* ─────────────────────────────────────────────
+   PAGE PRICING
+───────────────────────────────────────────── */
+#page-pricing { background: var(--paper); }
+
+.pricing-hero {
+  background: var(--ink);
+  padding: clamp(100px, 14vw, 140px) var(--pad) var(--sp-16);
+}
+.pricing-heading {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 9vw, 140px);
+  font-weight: 700; line-height: 0.9; letter-spacing: -0.03em;
+  color: var(--white); margin-bottom: 16px;
+}
+.pricing-subhead {
+  font-size: 17px; color: var(--pale); max-width: 480px; line-height: 1.6;
+}
+
+.plans-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 4px; padding: 0;
+}
+.plan-card {
+  background: var(--white);
+  padding: var(--sp-12) var(--sp-10);
+  display: flex; flex-direction: column;
+  position: relative;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(0,0,0,0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.plan-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.plan-card.featured {
+  background: var(--ink); border-color: rgba(200,245,66,0.2);
+  box-shadow: 0 0 0 1px rgba(200,245,66,0.1), var(--shadow-lg);
+}
+.plan-card.featured:hover { transform: translateY(-6px); }
+
+.plan-badge {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--void); background: var(--accent);
+  padding: 4px 10px; border-radius: var(--r-full);
+  display: inline-block; margin-bottom: 20px; width: fit-content;
+  font-weight: 600;
+}
+.plan-tier {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 20px;
+  color: var(--mid);
+}
+.plan-card.featured .plan-tier { color: var(--ink-5); }
+
+.plan-price-display {
+  display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px;
+}
+.plan-amount {
+  font-family: var(--font-display);
+  font-size: 80px; font-weight: 700; line-height: 1;
+  letter-spacing: -0.04em; color: var(--ink);
+}
+.plan-card.featured .plan-amount { color: var(--white); }
+.plan-currency { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--mid); }
+.plan-period {
+  font-family: var(--font-mono); font-size: 12px; color: var(--mid); margin-bottom: var(--sp-10);
+}
+
+.plan-features-list { list-style: none; flex: 1; margin-bottom: var(--sp-10); }
+.plan-features-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  color: var(--ink-3); line-height: 1.4;
+}
+.plan-card.featured .plan-features-list li {
+  color: var(--pale); border-color: rgba(255,255,255,0.06);
+}
+.plan-features-list li::before {
+  content: '—'; font-family: var(--font-mono); font-size: 11px;
+  color: var(--accent); flex-shrink: 0; margin-top: 2px;
+}
+
+/* Comparison table */
+.compare-section { padding: var(--sp-20) var(--pad); background: var(--paper); }
+.compare-table { width: 100%; border-collapse: collapse; margin-top: var(--sp-10); }
+.compare-table th, .compare-table td {
+  padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-family: var(--font-mono); font-size: 12px;
+}
+.compare-table th {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--mid); border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+.compare-table td:first-child { color: var(--ink); }
+.compare-table td:not(:first-child) { text-align: center; }
+.compare-table tr:hover td { background: rgba(0,0,0,0.02); }
+.check-yes { color: var(--live); font-size: 16px; }
+.check-no { color: rgba(0,0,0,0.2); }
+
+/* ─────────────────────────────────────────────
+   PAGE ABOUT
+───────────────────────────────────────────── */
+#page-about { background: var(--ink); }
+
+.about-hero {
+  min-height: 80vh;
+  padding: clamp(100px, 14vw, 140px) var(--pad) var(--sp-20);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; overflow: hidden;
+}
+.about-bg-word {
+  position: absolute; bottom: -60px; right: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(160px, 22vw, 340px);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.03);
+  pointer-events: none; user-select: none;
+}
+.about-hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 128px);
+  font-weight: 700; line-height: 0.92; letter-spacing: -0.03em;
+  color: var(--white); max-width: 880px;
+  position: relative; z-index: 1; margin-bottom: 36px;
+}
+.about-hero-heading .accent { color: var(--accent); }
+.about-lead {
+  font-size: 18px; color: var(--pale); line-height: 1.7;
+  max-width: 560px; position: relative; z-index: 1;
+}
+
+.about-columns {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.055);
+}
+.about-col {
+  padding: var(--sp-20) var(--pad);
+  border-right: 1px solid rgba(255,255,255,0.055);
+}
+.about-col:last-child { border-right: none; }
+.about-col-eyebrow {
+  font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--mid);
+  margin-bottom: var(--sp-6);
+}
+.about-col-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--white); line-height: 1.1; margin-bottom: 16px;
+}
+.about-col-text { font-size: 15px; color: var(--pale); line-height: 1.8; }
+
+.values-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(255,255,255,0.055);
+}
+.value-card {
+  background: var(--ink); padding: var(--sp-12) var(--sp-10);
+  border-top: 2px solid transparent;
+  border-radius: var(--r-md);
+  transition: border-color 0.25s;
+}
+.value-card:hover { border-color: var(--accent); }
+.value-num {
+  font-family: var(--font-display);
+  font-size: 56px; font-weight: 700;
+  color: rgba(255,255,255,0.04); line-height: 1; margin-bottom: -8px;
+}
+.value-title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--white); margin-bottom: 10px;
+}
+.value-desc { font-size: 14px; color: var(--pale); line-height: 1.7; }
+
+.team-section {
+  background: var(--paper);
+  padding: var(--sp-20) var(--pad);
+}
+.team-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: var(--sp-12);
+}
+.team-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+.team-card {
+  background: var(--white);
+  padding: var(--sp-8);
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-top: 2px solid transparent;
+  transition: all 0.22s;
+}
+.team-card:hover { border-top-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.team-avatar {
+  width: 56px; height: 56px; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  margin-bottom: var(--sp-5);
+}
+.team-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.team-role { font-family: var(--font-mono); font-size: 10px; color: var(--mid); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ─────────────────────────────────────────────
+   PAGE CONTACT
+───────────────────────────────────────────── */
+#page-contact { background: var(--ink); }
+
+.contact-hero {
+  padding: clamp(100px, 14vw, 140px) var(--pad) var(--sp-16);
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 10vw, 160px);
+  font-weight: 700; line-height: 0.9; letter-spacing: -0.03em;
+  color: var(--white);
+}
+.contact-heading .accent { color: var(--accent); }
+
+.contact-body {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 500px;
+}
+.contact-left {
+  padding: var(--sp-20) var(--pad);
+  border-right: 1px solid rgba(255,255,255,0.055);
+}
+.contact-right { padding: var(--sp-20) var(--pad); }
+
+.contact-info-title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: var(--sp-8);
+}
+.contact-info-item {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+.contact-info-label {
+  font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid);
+}
+.contact-info-value { font-size: 15px; color: var(--white); }
+.contact-info-value a { color: var(--accent); }
+.contact-info-value a:hover { text-decoration: underline; }
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.contact-form .form-input {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: var(--white);
+}
+.contact-form .form-input::placeholder { color: rgba(255,255,255,0.25); }
+.contact-form .form-input:focus { border-color: rgba(200,245,66,0.4); box-shadow: 0 0 0 3px rgba(200,245,66,0.06); }
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer {
+  background: var(--void);
+  border-top: 1px solid rgba(255,255,255,0.055);
+  padding: var(--sp-16) var(--pad) var(--sp-10);
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: var(--sp-12);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700; letter-spacing: 0.01em;
+  color: var(--white); margin-bottom: 12px;
+}
+.footer-logo em { color: var(--accent); font-style: normal; }
+.footer-tagline {
+  font-size: 14px; color: var(--mid); line-height: 1.7;
+  max-width: 260px; margin-bottom: 20px;
+}
+.footer-trust-items { display: flex; flex-direction: column; gap: 8px; }
+.footer-trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--ink-5); letter-spacing: 0.04em;
+}
+.footer-trust-item::before {
+  content: '✓'; color: var(--live); font-size: 11px;
+}
+.footer-col h4 {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--mid); margin-bottom: 16px;
+}
+.footer-col a {
+  display: block; font-size: 14px; color: var(--ink-5);
+  margin-bottom: 10px; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copyright { font-family: var(--font-mono); font-size: 10px; color: var(--ink-5); letter-spacing: 0.04em; }
+.footer-socials { display: flex; gap: 16px; }
+.footer-social {
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-5);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.footer-social:hover { color: var(--accent); }
+
+/* ─────────────────────────────────────────────
+   MODAL
+───────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(6,6,10,0.85);
+  backdrop-filter: blur(12px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+  animation: fadeIn 0.2s;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--ink-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-xl);
+  width: 100%; max-width: 580px;
+  max-height: 92vh; overflow-y: auto;
+  animation: scaleIn 0.25s var(--ease);
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.modal-label {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--mid);
+}
+.modal-close {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.06); border: none; border-radius: var(--r-md);
+  color: var(--pale); font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+.modal-body { padding: 24px; }
+
+.modal-profile-row {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+.modal-avatar {
+  width: 64px; height: 64px; border-radius: var(--r-lg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 24px; font-weight: 700; flex-shrink: 0;
+}
+.modal-name {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--white); line-height: 1; margin-bottom: 4px;
+}
+.modal-meta { font-family: var(--font-mono); font-size: 11px; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em; }
+.modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.modal-tag {
+  font-family: var(--font-mono); font-size: 10px;
+  padding: 4px 10px; border-radius: var(--r-full);
+  border: 1px solid rgba(255,255,255,0.1); color: var(--pale);
+}
+.modal-avail-title {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--mid); margin-bottom: 10px;
+}
+.modal-avail-row { display: flex; gap: 6px; margin-bottom: 20px; }
+.modal-avail-day {
+  flex: 1; aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--r-md); font-family: var(--font-mono); font-size: 11px;
+  line-height: 1.4; border: 1px solid transparent;
+}
+.modal-avail-day.av { background: rgba(48,216,122,0.1); color: var(--live); border-color: rgba(48,216,122,0.2); }
+.modal-avail-day.bk { background: rgba(255,255,255,0.03); color: var(--ink-5); }
+.modal-price-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 16px;
+}
+.modal-price {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 700; letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.modal-price small { font-size: 16px; font-family: var(--font-mono); color: var(--mid); font-weight: 400; }
+.modal-respond { font-family: var(--font-mono); font-size: 11px; color: var(--live); }
+.modal-jobs { font-family: var(--font-mono); font-size: 11px; color: var(--mid); margin-top: 4px; }
+.modal-book-btn {
+  width: 100%; background: var(--accent); color: var(--void); border: none;
+  padding: 14px; border-radius: var(--r-md);
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  letter-spacing: 0.01em; transition: all 0.2s;
+}
+.modal-book-btn:hover { background: #d4ff55; transform: translateY(-1px); }
+.modal-view-btn {
+  width: 100%; margin-top: 8px;
+  background: transparent; color: var(--pale); border: 1px solid rgba(255,255,255,0.1);
+  padding: 12px; border-radius: var(--r-md);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+.modal-view-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--white); }
+.book-success {
+  display: none; margin-top: 10px; padding: 14px;
+  background: rgba(48,216,122,0.08);
+  border: 1px solid rgba(48,216,122,0.25);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono); font-size: 12px; color: var(--live);
+  text-align: center;
+}
+
+/* ─────────────────────────────────────────────
+   TOAST
+───────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--accent); color: var(--void);
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 12px 22px; border-radius: var(--r-full);
+  z-index: 900; pointer-events: none;
+  transition: transform 0.4s var(--ease-spring);
+  box-shadow: 0 4px 20px rgba(200,245,66,0.3);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─────────────────────────────────────────────
+   AVATAR PALETTE
+───────────────────────────────────────────── */
+.tile-a { background: linear-gradient(135deg, #1a1a2e, #2e2e48); }
+.tile-b { background: linear-gradient(135deg, #0e1a2a, #1c3040); }
+.tile-c { background: linear-gradient(135deg, #1a1a1a, #323232); }
+.tile-d { background: linear-gradient(135deg, #121c12, #1e2e1e); }
+.tile-e { background: linear-gradient(135deg, #1c0e1a, #2e1c2c); }
+.tile-f { background: linear-gradient(135deg, #1c1614, #2e2220); }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — TABLET
+───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .creators-grid-home { grid-template-columns: 1fr 1fr; }
+  .creator-tile:first-child { grid-row: span 1; }
+  .creator-tile:first-child .creator-tile-inner { aspect-ratio: 3/4; }
+
+  .browse-grid { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid { grid-template-columns: 1fr; gap: 12px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .why-grid { grid-template-columns: 1fr; gap: 8px; }
+  .plans-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); padding: var(--sp-8) var(--sp-4); }
+  .stat-item:first-child { padding-left: var(--sp-4); }
+}
+
+@media (max-width: 768px) {
+  :root { --pad: 20px; }
+
+  /* Nav */
+  .nav-center { display: none; }
+  .live-badge { display: none; }
+  .nav-right .btn:not(.btn-primary) { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* Hero */
+  .hero-footer { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-ctas { flex-wrap: wrap; }
+  .hero-description { max-width: 100%; }
+
+  /* Grids */
+  .creators-grid-home { grid-template-columns: 1fr; }
+  .creator-tile:first-child { grid-row: span 1; }
+  .browse-grid { grid-template-columns: 1fr; }
+
+  .about-columns { grid-template-columns: 1fr; }
+  .about-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.055); }
+  .values-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .contact-body { grid-template-columns: 1fr; }
+  .contact-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.055); }
+
+  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+
+  .profile-hero { grid-template-columns: 1fr; gap: 32px; }
+  .profile-metrics { grid-template-columns: 1fr 1fr; }
+
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .booking-form { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: span 1; }
+
+  .step-row { grid-template-columns: 48px 1fr; }
+  .step-visual { display: none; }
+
+  .how-hero-heading { font-size: clamp(48px, 12vw, 80px); }
+
+  .cta-block { flex-direction: column; gap: 24px; }
+  .cta-block-right { width: 100%; }
+
+  .stats-strip { grid-template-columns: 1fr 1fr; }
+
+  .modal { border-radius: var(--r-lg); margin: 0; max-height: 96svh; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .browse-hero { padding-top: 100px; }
+  .browse-grid { gap: var(--sp-3); }
+}
+
+@media (max-width: 480px) {
+  .hero-heading { font-size: clamp(52px, 14vw, 80px); }
+  .stats-strip { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; }
+  .team-grid { grid-template-columns: 1fr; }
+  .profile-metrics { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
+
+/* ─────────────────────────────────────────────
+   PRINT / ACCESSIBILITY
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+/* Plans wrapper spacing */
+.plans-wrapper { padding: 0 var(--pad); }
+</style>
+</head>
+<body>
+
+<!-- Cursor elements (desktop only) -->
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- Noise overlay -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- Subtle grid -->
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ─────────────────── NAVIGATION ─────────────────── -->
+<nav role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#" onclick="showPage('home')" aria-label="Cre8Now home">CRE8<em>NOW</em></a>
+
+  <div class="nav-center" role="menubar">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home" role="menuitem">Home</a>
+    <a href="#" onclick="showPage('browse')" id="nav-browse" role="menuitem">Browse</a>
+    <a href="#" onclick="showPage('how')" id="nav-how" role="menuitem">How It Works</a>
+    <a href="#" onclick="showPage('pricing')" id="nav-pricing" role="menuitem">Pricing</a>
+    <a href="#" onclick="showPage('about')" id="nav-about" role="menuitem">About</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact" role="menuitem">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="live-badge" aria-live="polite">
+      <div class="live-dot" aria-hidden="true"></div>
+      <span>247 online</span>
+    </div>
+    <a href="#" class="btn btn-secondary btn-sm" onclick="showPage('browse')">Browse</a>
+    <a href="#" class="btn btn-primary btn-sm" onclick="showPage('contact')">Join as Creator</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+  <a href="#" onclick="showPage('home');closeDrawer()" id="nav-m-home">Home</a>
+  <a href="#" onclick="showPage('browse');closeDrawer()" id="nav-m-browse">Browse</a>
+  <a href="#" onclick="showPage('how');closeDrawer()" id="nav-m-how">How It Works</a>
+  <a href="#" onclick="showPage('pricing');closeDrawer()" id="nav-m-pricing">Pricing</a>
+  <a href="#" onclick="showPage('about');closeDrawer()" id="nav-m-about">About</a>
+  <a href="#" onclick="showPage('contact');closeDrawer()" id="nav-m-contact">Contact</a>
+  <div class="nav-drawer-actions">
+    <a href="#" class="btn btn-primary btn-lg btn-full" onclick="showPage('browse');closeDrawer()">Browse Creatives</a>
+    <a href="#" class="btn btn-secondary btn-lg btn-full" onclick="showPage('contact');closeDrawer()">Join as Creator</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg-word" aria-hidden="true">CRE8</div>
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span class="hero-location">Dehradun · Uttarakhand · India</span>
+        <div class="hero-separator" aria-hidden="true"></div>
+        <div class="live-badge">
+          <div class="live-dot" aria-hidden="true"></div>
+          <span>Real-time availability</span>
+        </div>
+      </div>
+
+      <h1 class="hero-heading animate-in">
+        <span class="line-block">BOOK</span><br>
+        <span class="line-fill">CREATIVES</span><br>
+        <span class="line-outline">INSTANTLY</span>
+      </h1>
+
+      <div class="hero-footer">
+        <div>
+          <p class="hero-description animate-in d2">
+            Real-time availability marketplace for photographers, videographers, designers, drone operators &amp; more. See who's free right now. Book in under 5 minutes.
+          </p>
+          <div class="hero-trust-row animate-in d3">
+            <div class="trust-badge"><span class="trust-badge-icon">✓</span>SSL Secured</div>
+            <div class="trust-dot" aria-hidden="true"></div>
+            <div class="trust-badge"><span class="trust-badge-icon">✓</span>Escrow Protected</div>
+            <div class="trust-dot" aria-hidden="true"></div>
+            <div class="trust-badge"><span class="trust-badge-icon">✓</span>ID Verified</div>
+          </div>
+        </div>
+        <div class="hero-ctas animate-in d4">
+          <a href="#" class="btn btn-primary btn-lg" onclick="showPage('browse')">Browse Available Now</a>
+          <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('how')">How It Works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">Photography <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Videography <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Drone Operator <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Graphic Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Video Editing <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Motion Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Social Media <span class="marquee-dot"></span></div>
+      <div class="marquee-item">UI/UX Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Photography <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Videography <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Drone Operator <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Graphic Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Video Editing <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Motion Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Social Media <span class="marquee-dot"></span></div>
+      <div class="marquee-item">UI/UX Design <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip" aria-label="Platform statistics">
+    <div class="stat-item reveal">
+      <div class="stat-number" id="s1">0</div>
+      <div class="stat-label">Active Creatives</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" id="s2">0</div>
+      <div class="stat-label">Bookings Completed</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" id="s3">0<sub>hr</sub></div>
+      <div class="stat-label">Avg. Response Time</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" id="s4">0<sub>%</sub></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+  </div>
+
+  <!-- FEATURED CREATORS -->
+  <section class="featured-strip" aria-label="Featured creators">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow reveal">Live Now</div>
+        <h2 class="section-title reveal">Available<br>Today</h2>
+      </div>
+      <a href="#" class="btn btn-secondary reveal" onclick="showPage('browse')">View All 29 →</a>
+    </div>
+    <div class="creators-grid-home" id="home-creators" role="list"></div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" aria-label="Client reviews">
+    <div class="container" style="max-width:100%">
+      <div class="section-eyebrow reveal">Client Reviews</div>
+      <h2 class="section-title reveal">Trusted by<br><span class="accent">real clients</span></h2>
+      <div class="testimonials-grid" id="testimonials-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div>
+      <h2 class="cta-block-heading">Need someone<br>in 3 hours?<br>We've got you.</h2>
+      <p class="cta-block-sub">Emergency bookings available 24/7. Notifies nearby verified creatives instantly.</p>
+    </div>
+    <div class="cta-block-right">
+      <button class="btn btn-dark btn-lg" onclick="handleEmergency()">⚡ Emergency Hire</button>
+      <a href="#" class="btn btn-outline-dark btn-lg" onclick="showPage('browse')">Browse All</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">CRE8<em>NOW</em></div>
+        <p class="footer-tagline">A real-time availability marketplace for creative professionals. Find, verify, and book instantly.</p>
+        <div class="footer-trust-items" aria-label="Trust indicators">
+          <div class="footer-trust-item">SSL Secured</div>
+          <div class="footer-trust-item">RBI Compliant</div>
+          <div class="footer-trust-item">Escrow Protected</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#" onclick="showPage('browse')">For Clients</a>
+        <a href="#" onclick="showPage('contact')">For Creatives</a>
+        <a href="#" onclick="showPage('how')">How It Works</a>
+        <a href="#" onclick="showPage('pricing')">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd. · Dehradun, Uttarakhand, India</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">Instagram</a>
+        <a href="#" class="footer-social">LinkedIn</a>
+        <a href="#" class="footer-social">Twitter</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: BROWSE
+═══════════════════════════════════════════ -->
+<div id="page-browse" class="page">
+  <div class="browse-hero">
+    <h1 class="browse-heading animate-in">BROWSE<br><span class="accent">CREATIVES</span></h1>
+    <div class="browse-search-row">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" class="search-input" id="browse-search" placeholder="Search by name, role, or specialty…" oninput="searchBrowse(this.value)" aria-label="Search creatives">
+      </div>
+      <a href="#" class="btn btn-primary" onclick="showPage('contact')">List Yourself ↗</a>
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter by category">
+      <button class="filter-chip active" onclick="filterBrowse('all', this)">All</button>
+      <button class="filter-chip" onclick="filterBrowse('Photographer', this)">Photography</button>
+      <button class="filter-chip" onclick="filterBrowse('Videographer', this)">Videography</button>
+      <button class="filter-chip" onclick="filterBrowse('Drone Operator', this)">Drone</button>
+      <button class="filter-chip" onclick="filterBrowse('Graphic Designer', this)">Design</button>
+      <button class="filter-chip" onclick="filterBrowse('Video Editor', this)">Editing</button>
+      <div class="filter-divider" aria-hidden="true"></div>
+      <button class="filter-chip" onclick="filterByStatus('available', this)">🟢 Available Now</button>
+    </div>
+  </div>
+
+  <div class="browse-body">
+    <div class="browse-grid-header">
+      <span class="browse-count" id="browse-count">6 creators</span>
+      <span class="browse-sort">Sort: Top Rated ▾</span>
+    </div>
+    <div class="browse-grid" id="browse-grid" role="list"></div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('home')">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PROFILE (dynamic)
+═══════════════════════════════════════════ -->
+<div id="page-profile" class="page">
+  <div id="profile-content"></div>
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('browse')">← Back to Browse</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOW IT WORKS
+═══════════════════════════════════════════ -->
+<div id="page-how" class="page">
+  <div class="how-hero">
+    <div class="section-eyebrow reveal" style="color:var(--mid)">Process</div>
+    <h1 class="how-hero-heading animate-in">
+      <div>BOOKED</div>
+      <div class="stroke">IN UNDER</div>
+      <div class="accent">5 MINS</div>
+    </h1>
+  </div>
+
+  <div class="steps-section" role="list">
+    <div class="step-row reveal" role="listitem">
+      <div class="step-num-col"><div class="step-num">01</div></div>
+      <div class="step-content">
+        <div class="step-name">SEARCH</div>
+        <p class="step-desc">Choose your city, pick a date, and select the skill you need. Only verified creatives with confirmed availability are shown — no guessing, no wasted time.</p>
+      </div>
+      <div class="step-visual">
+        <div class="step-icon-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="step-row reveal" role="listitem">
+      <div class="step-num-col"><div class="step-num">02</div></div>
+      <div class="step-content">
+        <div class="step-name">REVIEW</div>
+        <p class="step-desc">Browse verified portfolios, real client ratings, and detailed project histories. Every creative on Cre8Now is identity-verified. Know exactly who you're hiring before you book.</p>
+      </div>
+      <div class="step-visual">
+        <div class="step-icon-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h3M15 15h3"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="step-row reveal" role="listitem">
+      <div class="step-num-col"><div class="step-num">03</div></div>
+      <div class="step-content">
+        <div class="step-name">BOOK</div>
+        <p class="step-desc">No proposals, no back-and-forth negotiations. Click book, pay securely into escrow, and it's confirmed in seconds. The creative is notified instantly on their device.</p>
+      </div>
+      <div class="step-visual">
+        <div class="step-icon-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="step-row reveal" role="listitem">
+      <div class="step-num-col"><div class="step-num">04</div></div>
+      <div class="step-content">
+        <div class="step-name">REVIEW &amp; RELEASE</div>
+        <p class="step-desc">Once work is delivered and you're satisfied, release payment from escrow. Leave a review. Your feedback builds the community and helps the next client make a confident choice.</p>
+      </div>
+      <div class="step-visual">
+        <div class="step-icon-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY SECTION -->
+  <div class="why-section">
+    <div class="section-eyebrow reveal" style="color:var(--mid)">Why Cre8Now</div>
+    <h2 class="section-title dark reveal">Unlike any<br>platform before.</h2>
+    <div class="why-grid">
+      <div class="why-card light reveal">
+        <div class="why-word">LIVE</div>
+        <p class="why-desc">Real-time availability means you see who's actually free right now — not who might respond in 3 days.</p>
+      </div>
+      <div class="why-card dark reveal">
+        <div class="why-word">LOCAL</div>
+        <p class="why-desc">Built for Uttarakhand first. Every creator is nearby — no more paying Delhi rates for Dehradun shoots.</p>
+      </div>
+      <div class="why-card light reveal">
+        <div class="why-word">SAFE</div>
+        <p class="why-desc">Escrow payments, verified identities, and insurance-backed bookings. Your money and project are always protected.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-block" style="background:var(--ink);">
+    <div>
+      <h2 class="cta-block-heading" style="color:var(--white)">Ready to book<br>your first<br>creative?</h2>
+    </div>
+    <div class="cta-block-right">
+      <a href="#" class="btn btn-primary btn-lg" onclick="showPage('browse')">Browse Now</a>
+      <a href="#" class="btn btn-secondary btn-lg" onclick="showPage('pricing')">See Pricing</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('home')">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PRICING
+═══════════════════════════════════════════ -->
+<div id="page-pricing" class="page">
+  <div class="pricing-hero">
+    <div class="section-eyebrow reveal" style="color:var(--mid)">Transparent Pricing</div>
+    <h1 class="pricing-heading animate-in">SIMPLE<br>PRICING</h1>
+    <p class="pricing-subhead animate-in d2">Start free. Upgrade only when you're ready to grow. No hidden fees, no surprises.</p>
+  </div>
+
+  <div class="plans-wrapper" style="padding:60px var(--pad)">
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-tier">Free</div>
+        <div class="plan-price-display">
+          <span class="plan-currency">₹</span>
+          <span class="plan-amount">0</span>
+        </div>
+        <div class="plan-period">Forever free</div>
+        <ul class="plan-features-list">
+          <li>Basic profile listing</li>
+          <li>5 portfolio uploads</li>
+          <li>Availability calendar</li>
+          <li>Up to 3 bookings/month</li>
+          <li>Standard support</li>
+        </ul>
+        <a href="#" class="btn btn-outline-dark btn-full" onclick="showPage('contact')">Get Started Free</a>
+      </div>
+      <div class="plan-card featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-tier">Pro</div>
+        <div class="plan-price-display">
+          <span class="plan-currency" style="color:var(--mid)">₹</span>
+          <span class="plan-amount">299</span>
+        </div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features-list">
+          <li>Featured listing placement</li>
+          <li>Unlimited portfolio uploads</li>
+          <li>Analytics dashboard</li>
+          <li>Priority ranking in search</li>
+          <li>Priority support 24/7</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-full" onclick="showPage('contact')">Start Pro — ₹299/mo</a>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-tier">Agency</div>
+        <div class="plan-price-display">
+          <span class="plan-currency">₹</span>
+          <span class="plan-amount">799</span>
+        </div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features-list">
+          <li>Everything in Pro</li>
+          <li>Team of up to 5 creators</li>
+          <li>Dedicated account manager</li>
+          <li>Custom profile branding</li>
+          <li>Zero booking fee</li>
+        </ul>
+        <a href="#" class="btn btn-outline-dark btn-full" onclick="showPage('contact')">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-section">
+    <div class="section-eyebrow reveal">Full Comparison</div>
+    <h2 class="section-title dark reveal">What's included.</h2>
+    <table class="compare-table" role="table" aria-label="Plan feature comparison">
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Free</th>
+          <th scope="col">Pro</th>
+          <th scope="col">Agency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Profile listing</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Portfolio uploads</td><td>5</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Monthly bookings</td><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Availability calendar</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Analytics dashboard</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Priority ranking</td><td class="check-no">—</td><td class="check-yes">✓</td><td class="check-yes">✓</td></tr>
+        <tr><td>Team members</td><td class="check-no">—</td><td class="check-no">—</td><td>Up to 5</td></tr>
+        <tr><td>Booking fee</td><td>8%</td><td>5%</td><td>0%</td></tr>
+        <tr><td>Custom branding</td><td class="check-no">—</td><td class="check-no">—</td><td class="check-yes">✓</td></tr>
+        <tr><td>Account manager</td><td class="check-no">—</td><td class="check-no">—</td><td class="check-yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('home')">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-bg-word" aria-hidden="true">STORY</div>
+    <h1 class="about-hero-heading animate-in">
+      BUILT FOR<br><span class="accent">CREATIVES</span><br>BY CREATIVES
+    </h1>
+    <p class="about-lead animate-in d2">
+      Cre8Now was born from a simple frustration: incredible creative talent exists right here in Uttarakhand — but finding it, trusting it, and booking it was always a headache.
+    </p>
+  </div>
+
+  <div class="about-columns">
+    <div class="about-col reveal">
+      <div class="about-col-eyebrow">Our Mission</div>
+      <h2 class="about-col-title">Connecting talent with opportunity, instantly.</h2>
+      <p class="about-col-text">We believe the best creative for your project is probably within 20km of you. Cre8Now makes that connection seamless — from search to booking to payment, in minutes, not days.</p>
+    </div>
+    <div class="about-col reveal">
+      <div class="about-col-eyebrow">Our Vision</div>
+      <h2 class="about-col-title">India's most trusted creative marketplace.</h2>
+      <p class="about-col-text">Starting in Dehradun and expanding across every city in India, we're building the infrastructure that lets creative professionals work confidently — and lets clients hire without anxiety.</p>
+    </div>
+  </div>
+
+  <div class="values-grid" role="list">
+    <div class="value-card reveal" role="listitem">
+      <div class="value-num">01</div>
+      <h3 class="value-title">Transparency</h3>
+      <p class="value-desc">Real pricing, real availability, real people. No inflated rates, no fake reviews, no hidden booking fees that appear at the last second.</p>
+    </div>
+    <div class="value-card reveal" role="listitem">
+      <div class="value-num">02</div>
+      <h3 class="value-title">Trust</h3>
+      <p class="value-desc">Every creative is verified. Every payment is escrowed. We've built the safeguards so you can focus on the creative work — not on worrying about getting burned.</p>
+    </div>
+    <div class="value-card reveal" role="listitem">
+      <div class="value-num">03</div>
+      <h3 class="value-title">Speed</h3>
+      <p class="value-desc">The world doesn't wait. When you need a videographer for tomorrow's launch, or a photographer in 3 hours, we're the only platform built to handle that urgency.</p>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-eyebrow reveal" style="color:var(--mid)">The Team</div>
+    <h2 class="team-heading reveal">People behind<br>the platform.</h2>
+    <div class="team-grid" role="list">
+      <div class="team-card reveal" role="listitem">
+        <div class="team-avatar tile-a" style="color:#e5e5ea;">AK</div>
+        <div class="team-name">Aryan Kapoor</div>
+        <div class="team-role">Co-founder &amp; CEO</div>
+      </div>
+      <div class="team-card reveal" role="listitem">
+        <div class="team-avatar tile-b" style="color:#d0d0d0;">NS</div>
+        <div class="team-name">Nandini Shah</div>
+        <div class="team-role">Co-founder &amp; CPO</div>
+      </div>
+      <div class="team-card reveal" role="listitem">
+        <div class="team-avatar tile-c" style="color:#b8b8b8;">RV</div>
+        <div class="team-name">Rohan Varma</div>
+        <div class="team-role">Head of Engineering</div>
+      </div>
+      <div class="team-card reveal" role="listitem">
+        <div class="team-avatar tile-d" style="color:#c0c0c0;">PM</div>
+        <div class="team-name">Priya Mehta</div>
+        <div class="team-role">Head of Community</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('home')">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="section-eyebrow reveal" style="color:var(--mid)">Get In Touch</div>
+    <h1 class="contact-heading animate-in">SAY<br><span class="accent">HELLO</span></h1>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-left">
+      <h2 class="contact-info-title">Contact Information</h2>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Email</span>
+        <span class="contact-info-value"><a href="mailto:hello@cre8now.in">hello@cre8now.in</a></span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Phone</span>
+        <span class="contact-info-value"><a href="tel:+919876543210">+91 98765 43210</a></span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Office</span>
+        <span class="contact-info-value">Rajpur Road, Dehradun, Uttarakhand 248001</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Response Time</span>
+        <span class="contact-info-value">Within 2 business hours</span>
+      </div>
+      <div style="margin-top:40px">
+        <div class="section-eyebrow" style="color:var(--mid);margin-bottom:16px">Join as a Creator</div>
+        <p style="font-size:15px;color:var(--pale);line-height:1.7;margin-bottom:20px">
+          Ready to be discovered? Fill out the form and we'll get you set up within 24 hours. No commitment required.
+        </p>
+        <div class="live-badge" style="display:inline-flex;">
+          <div class="live-dot"></div>
+          Accepting applications
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h2 class="contact-info-title">Send a Message</h2>
+      <div class="contact-form" role="form" aria-label="Contact form">
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Your Name</label>
+          <input type="text" id="cf-name" class="form-input" placeholder="Full name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email Address</label>
+          <input type="email" id="cf-email" class="form-input" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-subject">Subject</label>
+          <select id="cf-subject" class="form-input">
+            <option>I'm a client looking to hire</option>
+            <option>I want to join as a creator</option>
+            <option>General enquiry</option>
+            <option>Partnership / Press</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-message">Message</label>
+          <textarea id="cf-message" class="form-input" placeholder="Tell us what you need…"></textarea>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" onclick="submitContact()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding-top:0;border-top:none;">
+      <div class="footer-copyright">© 2025 Cre8Now Technologies Pvt. Ltd.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" onclick="showPage('home')">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MODAL (quick view)
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-label">Creator Profile</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ─── DATA ───────────────────────────────────
+const creators = [
+  { id:0, initials:"AS", bg:"tile-a", color:"#e5e5ea",
+    name:"Arpit Sharma", role:"Videographer", rating:"4.9",
+    projects:89, price:"₹5,000", status:"available", statusText:"Available now",
+    location:"Dehradun",
+    tags:["Wedding Films","Reels","Events","Commercials"],
+    avail:[{d:"4",l:"Jun",a:true},{d:"5",l:"Jun",a:true},{d:"6",l:"Jun",a:false},{d:"7",l:"Jun",a:true},{d:"8",l:"Jun",a:true}]
+  },
+  { id:1, initials:"RG", bg:"tile-b", color:"#d0d0d0",
+    name:"Riya Gupta", role:"Photographer", rating:"4.8",
+    projects:142, price:"₹4,000", status:"available", statusText:"Available now",
+    location:"Dehradun",
+    tags:["Product","Portraits","Events"],
+    avail:[{d:"4",l:"Jun",a:true},{d:"5",l:"Jun",a:false},{d:"6",l:"Jun",a:true},{d:"7",l:"Jun",a:true},{d:"8",l:"Jun",a:false}]
+  },
+  { id:2, initials:"MK", bg:"tile-c", color:"#b8b8b8",
+    name:"Manav Kapoor", role:"Drone Operator", rating:"4.7",
+    projects:56, price:"₹8,000", status:"busy", statusText:"Taking requests",
+    location:"Mussoorie",
+    tags:["Aerial","Real Estate","Travel"],
+    avail:[{d:"4",l:"Jun",a:false},{d:"5",l:"Jun",a:true},{d:"6",l:"Jun",a:true},{d:"7",l:"Jun",a:false},{d:"8",l:"Jun",a:true}]
+  },
+  { id:3, initials:"PS", bg:"tile-d", color:"#c0c0c0",
+    name:"Priya Singh", role:"Graphic Designer", rating:"4.9",
+    projects:201, price:"₹2,500", status:"available", statusText:"Available now",
+    location:"Dehradun",
+    tags:["Branding","Social Media","UI"],
+    avail:[{d:"4",l:"Jun",a:true},{d:"5",l:"Jun",a:true},{d:"6",l:"Jun",a:true},{d:"7",l:"Jun",a:false},{d:"8",l:"Jun",a:true}]
+  },
+  { id:4, initials:"NK", bg:"tile-e", color:"#e0e0e0",
+    name:"Neha Kohli", role:"Photographer", rating:"5.0",
+    projects:63, price:"₹3,500", status:"available", statusText:"Available now",
+    location:"Rishikesh",
+    tags:["Nature","Adventure","Portraits"],
+    avail:[{d:"4",l:"Jun",a:true},{d:"5",l:"Jun",a:true},{d:"6",l:"Jun",a:false},{d:"7",l:"Jun",a:true},{d:"8",l:"Jun",a:true}]
+  },
+  { id:5, initials:"VT", bg:"tile-f", color:"#1c1c1e",
+    name:"Vikram Thapa", role:"Video Editor", rating:"4.6",
+    projects:78, price:"₹1,800", status:"full", statusText:"Fully booked",
+    location:"Dehradun",
+    tags:["Reels","YouTube","Ads"],
+    avail:[{d:"4",l:"Jun",a:false},{d:"5",l:"Jun",a:false},{d:"6",l:"Jun",a:false},{d:"7",l:"Jun",a:true},{d:"8",l:"Jun",a:true}]
+  }
+];
+
+const testimonials = [
+  { name:"Kabir Mehta", role:"Event Manager · Dehradun", initials:"KM", bg:"tile-a", color:"#e5e5ea",
+    stars:5, text:"Booked Arpit for our corporate event in literally 8 minutes. Showed up on time, delivered stunning footage same day. This is what hiring should feel like." },
+  { name:"Sunaina Rao", role:"Brand Founder · Mussoorie", initials:"SR", bg:"tile-d", color:"#c0c0c0",
+    stars:5, text:"Riya's product photography transformed our Instagram. Found her on Cre8Now on a Monday, had the shots by Wednesday. The escrow system gave me total peace of mind." },
+  { name:"Rohan Joshi", role:"Wedding Planner · Rishikesh", initials:"RJ", bg:"tile-b", color:"#d0d0d0",
+    stars:5, text:"Manav's drone footage of the riverside wedding was breathtaking. Real availability calendar meant no last-minute surprises. Will use Cre8Now for every event." }
+];
+
+// ─── CURSOR (desktop only) ───────────────────
+(function() {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if (!cursor || window.matchMedia('(hover: none)').matches) return;
+
+  let mx=0, my=0, rx=0, ry=0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+
+  (function tick() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(tick);
+  })();
+
+  document.addEventListener('mouseenter', e => {
+    if (e.target.matches('a, button, [onclick], .creator-tile, .browse-card, .plan-card, input, select, textarea')) {
+      document.body.classList.add('cursor-hover');
+    }
+  }, true);
+  document.addEventListener('mouseleave', e => {
+    if (e.target.matches('a, button, [onclick], .creator-tile, .browse-card, .plan-card, input, select, textarea')) {
+      document.body.classList.remove('cursor-hover');
+    }
+  }, true);
+})();
+
+// ─── MOBILE DRAWER ──────────────────────────
+const hamburger = document.getElementById('hamburger');
+const drawer = document.getElementById('nav-drawer');
+
+function closeDrawer() {
+  hamburger.classList.remove('open');
+  drawer.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = drawer.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+});
+
+// ─── PAGE NAVIGATION ────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-center a, .nav-drawer a').forEach(a => a.classList.remove('active'));
+
+  const page = document.getElementById('page-' + name);
+  if (!page) return;
+  page.classList.add('active');
+
+  const navDt = document.getElementById('nav-' + name);
+  const navMb = document.getElementById('nav-m-' + name);
+  if (navDt) navDt.classList.add('active');
+  if (navMb) navMb.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  closeDrawer();
+  setTimeout(initReveal, 60);
+}
+
+// ─── TOAST ──────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ─── SCROLL REVEAL ──────────────────────────
+let revealObserver = null;
+
+function initReveal() {
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.page.active .reveal').forEach(el => {
+    revealObserver.observe(el);
+  });
+}
+
+// ─── COUNTER ANIMATION ──────────────────────
+const counterTargets = [
+  { id:'s1', end:247 },
+  { id:'s2', end:1840 },
+  { id:'s3', end:6, suffix:'<sub>hr</sub>' },
+  { id:'s4', end:98, suffix:'<sub>%</sub>' }
+];
+let counted = false;
+
+function animateCounters() {
+  if (counted) return;
+  counted = true;
+  counterTargets.forEach(({ id, end, suffix = '' }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let val = 0;
+    const dur = 1800, step = 20, inc = end / (dur / step);
+    const timer = setInterval(() => {
+      val = Math.min(val + inc, end);
+      el.innerHTML = Math.floor(val) + suffix;
+      if (val >= end) clearInterval(timer);
+    }, step);
+  });
+}
+
+// ─── BUILD TESTIMONIALS ─────────────────────
+function buildTestimonials() {
+  const grid = document.getElementById('testimonials-grid');
+  if (!grid) return;
+  grid.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card reveal" role="listitem">
+      <div class="testimonial-stars" aria-label="${t.stars} stars">
+        ${'★'.repeat(t.stars)}
+      </div>
+      <p class="testimonial-quote">"${t.text}"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar ${t.bg}" style="color:${t.color}">${t.initials}</div>
+        <div>
+          <div class="testimonial-name">${t.name}</div>
+          <div class="testimonial-meta">${t.role}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── BUILD HOME GRID ────────────────────────
+function buildHomeGrid() {
+  const grid = document.getElementById('home-creators');
+  if (!grid) return;
+  grid.innerHTML = creators.slice(0, 5).map((c, i) => {
+    const availHtml = c.avail.slice(0,3).map(d =>
+      `<div class="avail-day ${d.a ? 'av' : 'na'}">
+        <span>${d.d}</span><span>${d.l}</span>
+      </div>`
+    ).join('');
+    return `
+    <div class="creator-tile" role="listitem" tabindex="0"
+         onclick="openProfile(${c.id})"
+         onkeypress="if(event.key==='Enter')openProfile(${c.id})"
+         aria-label="View ${c.name}'s profile">
+      <div class="creator-tile-inner">
+        <div class="tile-avatar-bg ${c.bg}" style="color:${c.color}" aria-hidden="true">${c.initials}</div>
+        <div class="tile-gradient" aria-hidden="true"></div>
+        <div class="tile-action">
+          <button class="btn btn-primary btn-sm"
+                  onclick="event.stopPropagation();openProfile(${c.id})">
+            View Profile
+          </button>
+        </div>
+        <div class="tile-content">
+          <div class="status-chip status-${c.status}" aria-label="Status: ${c.statusText}">
+            <div class="live-dot" style="background:${c.status==='available'?'var(--live)':c.status==='busy'?'var(--warn)':'var(--mid)'}" aria-hidden="true"></div>
+            ${c.statusText}
+          </div>
+          <div class="tile-name">${c.name}</div>
+          <div class="tile-role">${c.role} · ${c.location}</div>
+          <div class="tile-footer">
+            <div class="tile-price">${c.price}<span style="font-size:13px;font-family:var(--font-mono);color:rgba(200,245,66,0.6)">/day</span></div>
+            <div class="tile-rating" aria-label="${c.rating} stars, ${c.projects} jobs">★ ${c.rating} · ${c.projects} jobs</div>
+          </div>
+          <div class="avail-mini" aria-label="Availability preview">${availHtml}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── BUILD BROWSE GRID ──────────────────────
+let browseFilter = 'all';
+let statusFilter = null;
+
+function buildBrowseGrid(list) {
+  const grid = document.getElementById('browse-grid');
+  const count = document.getElementById('browse-count');
+  if (!grid) return;
+
+  if (count) count.textContent = `${list.length} creator${list.length !== 1 ? 's' : ''}`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="browse-empty">
+      <div class="browse-empty-icon">🔍</div>
+      <p>No creatives match your filter. <button onclick="resetFilters()" style="color:var(--accent);background:none;border:none;font-size:inherit;text-decoration:underline;cursor:pointer">Reset filters</button></p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => `
+    <div class="browse-card" role="listitem" tabindex="0"
+         onclick="openProfile(${c.id})"
+         onkeypress="if(event.key==='Enter')openProfile(${c.id})"
+         aria-label="${c.name}, ${c.role}">
+      <div class="browse-thumb ${c.bg}">
+        <div class="browse-thumb-initials" style="color:${c.color}">${c.initials}</div>
+        <div class="browse-thumb-overlay" aria-hidden="true"></div>
+        <div class="browse-thumb-status">
+          <div class="status-chip status-${c.status}">
+            <div class="live-dot"
+                 style="background:${c.status==='available'?'var(--live)':c.status==='busy'?'var(--warn)':'var(--mid)'}"
+                 aria-hidden="true"></div>
+            ${c.statusText}
+          </div>
+        </div>
+      </div>
+      <div class="browse-card-body">
+        <div class="browse-card-top">
+          <div>
+            <div class="browse-card-name">${c.name}</div>
+            <div class="browse-card-role">${c.role} · ${c.location}</div>
+          </div>
+          <div class="browse-card-rating" aria-label="${c.rating} stars">
+            <span class="star">★</span>
+            <strong>${c.rating}</strong>
+          </div>
+        </div>
+        <div class="browse-tags" aria-label="Specialities">
+          ${c.tags.map(t => `<span class="browse-tag">${t}</span>`).join('')}
+        </div>
+        <div class="browse-card-footer">
+          <div class="browse-price">${c.price}<span>/day</span></div>
+          <div class="browse-jobs" aria-label="${c.projects} completed jobs">${c.projects} jobs done</div>
+        </div>
+        <button class="btn btn-primary browse-book-btn"
+                onclick="event.stopPropagation();openProfile(${c.id})">
+          View &amp; Book →
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function filterBrowse(role, el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  browseFilter = role;
+  statusFilter = null;
+  const list = role === 'all' ? creators : creators.filter(c => c.role === role);
+  buildBrowseGrid(list);
+}
+
+function filterByStatus(status, el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  statusFilter = status; browseFilter = 'all';
+  buildBrowseGrid(creators.filter(c => c.status === 'available'));
+}
+
+function searchBrowse(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) { applyCurrentFilter(); return; }
+  const list = creators.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.role.toLowerCase().includes(q) ||
+    c.tags.some(t => t.toLowerCase().includes(q)) ||
+    c.location.toLowerCase().includes(q)
+  );
+  buildBrowseGrid(list);
+}
+
+function applyCurrentFilter() {
+  if (statusFilter) { buildBrowseGrid(creators.filter(c => c.status === 'available')); return; }
+  const list = browseFilter === 'all' ? creators : creators.filter(c => c.role === browseFilter);
+  buildBrowseGrid(list);
+}
+
+function resetFilters() {
+  browseFilter = 'all'; statusFilter = null;
+  document.querySelectorAll('.filter-chip').forEach((c, i) => { if (i===0) c.classList.add('active'); else c.classList.remove('active'); });
+  const si = document.getElementById('browse-search');
+  if (si) si.value = '';
+  buildBrowseGrid(creators);
+}
+
+// ─── PROFILE PAGE ───────────────────────────
+function openProfile(id) {
+  const c = creators[id];
+  const days = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+
+  // Seeded random-ish calendar (consistent per creator id)
+  const calCells = Array.from({ length: 30 }, (_, i) => {
+    const d = i + 1;
+    const isToday = d === 5;
+    const seed = (id * 7 + i * 3) % 10;
+    const isAv = seed > 3 && !isToday;
+    const cls = isToday ? 'today' : isAv ? 'available' : 'booked';
+    const clickable = isAv ? `onclick="selectDay(${d})" tabindex="0"` : '';
+    return `<div class="cal-cell ${cls}" ${clickable} aria-label="June ${d}: ${cls}">${d}</div>`;
+  });
+
+  const dayHeads = days.map(d => `<div class="cal-head">${d}</div>`).join('');
+  const emptyCells = Array.from({ length: 3 }, () => `<div class="cal-cell empty" aria-hidden="true"></div>`).join('');
+
+  const portfolioTypes = ['Wedding Film','Commercial','Event','Portrait','Travel','Product'];
+  const portfolioLabels = ['WED','COM','EV','POR','TRV','PRD'];
+  const portfolioHtml = portfolioLabels.map((l, i) => `
+    <div class="portfolio-item" tabindex="0" aria-label="${portfolioTypes[i]} work sample">
+      <div class="portfolio-label" aria-hidden="true">${l}</div>
+      <div class="portfolio-hover" aria-hidden="true">
+        <div class="portfolio-hover-text">${portfolioTypes[i]}</div>
+      </div>
+    </div>`).join('');
+
+  const statusDotColor = c.status === 'available' ? 'var(--live)' : c.status === 'busy' ? 'var(--warn)' : 'var(--mid)';
+
+  document.getElementById('profile-content').innerHTML = `
+    <div class="profile-hero">
+      <div class="profile-left">
+        <div class="status-chip status-${c.status}">
+          <div class="live-dot" style="background:${statusDotColor}" aria-hidden="true"></div>
+          ${c.statusText}
+        </div>
+        <h1 class="profile-name-display">${c.name.split(' ')[0]}<br>${c.name.split(' ').slice(1).join(' ')}</h1>
+        <div class="profile-role-location">${c.role} · ${c.location}</div>
+        <p class="profile-bio">Verified creative professional with ${c.projects}+ completed projects. Specialising in ${c.tags.join(', ')}. Based in ${c.location}, available for local and travel shoots.</p>
+      </div>
+      <div class="profile-right">
+        <div class="profile-panel">
+          <div class="profile-metrics">
+            <div class="profile-metric">
+              <div class="profile-metric-label">Rating</div>
+              <div class="profile-metric-val accent" aria-label="${c.rating} stars">★ ${c.rating}</div>
+            </div>
+            <div class="profile-metric">
+              <div class="profile-metric-label">Jobs Done</div>
+              <div class="profile-metric-val">${c.projects}</div>
+            </div>
+            <div class="profile-metric">
+              <div class="profile-metric-label">Rate/Day</div>
+              <div class="profile-metric-val accent">${c.price}</div>
+            </div>
+            <div class="profile-metric">
+              <div class="profile-metric-label">Response</div>
+              <div class="profile-metric-val">15 min</div>
+            </div>
+          </div>
+          <div class="profile-panel-cta">
+            <button class="btn btn-primary btn-full btn-lg" onclick="bookNow(${c.id})">
+              Book ${c.name.split(' ')[0]} Now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-section">
+      <div class="cal-header">
+        <div>
+          <h2 class="cal-title">Availability — June 2025</h2>
+          <div class="cal-subtitle">Real-time · Updated live</div>
+        </div>
+        <div class="cal-legend" aria-label="Calendar legend">
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(48,216,122,0.5)"></div>Available</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(255,255,255,0.1)"></div>Booked</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(200,245,66,0.4)"></div>Today</div>
+        </div>
+      </div>
+      <div class="cal-grid" role="grid" aria-label="June 2025 availability calendar">
+        ${dayHeads}${emptyCells}${calCells.join('')}
+      </div>
+    </div>
+
+    <div class="portfolio-section">
+      <div class="section-eyebrow">Portfolio</div>
+      <h2 class="section-title" style="font-size:clamp(28px,3.5vw,52px)">Recent Work</h2>
+      <div class="portfolio-grid" role="list">${portfolioHtml}</div>
+    </div>
+
+    <div class="booking-section">
+      <h2 class="booking-title">Book ${c.name.split(' ')[0]}</h2>
+      <div class="booking-form" role="form" aria-label="Booking form">
+        <div class="form-group">
+          <label class="form-label" for="bf-name">Your Name</label>
+          <input type="text" id="bf-name" class="form-input" placeholder="Full name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bf-date">Project Date</label>
+          <input type="date" id="bf-date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bf-type">Project Type</label>
+          <select id="bf-type" class="form-input">
+            ${c.tags.map(t => `<option>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bf-budget">Budget</label>
+          <input type="text" id="bf-budget" class="form-input" placeholder="₹5,000+">
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="bf-brief">Project Brief</label>
+          <textarea id="bf-brief" class="form-input" placeholder="Describe your project, goals, and any special requirements…"></textarea>
+        </div>
+        <div class="form-group full">
+          <button class="btn btn-primary btn-lg btn-full" onclick="bookNow(${c.id})">
+            Send Booking Request →
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  showPage('profile');
+}
+
+function bookNow(id) {
+  showToast(`✓ Booking request sent to ${creators[id].name}! Response within 15 min.`);
+}
+
+function selectDay(d) {
+  showToast(`✓ June ${d} selected — fill in the booking form below.`);
+}
+
+// ─── MODAL ──────────────────────────────────
+function openModal(id) {
+  const c = creators[id];
+  const avail = c.avail.map(d =>
+    `<div class="modal-avail-day ${d.a ? 'av' : 'bk'}" aria-label="${d.d} ${d.l}: ${d.a ? 'available' : 'booked'}">
+      <div>${d.d}</div><div style="font-size:9px">${d.l}</div>
+    </div>`).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-profile-row">
+      <div class="modal-avatar ${c.bg}" style="color:${c.color}" aria-hidden="true">${c.initials}</div>
+      <div>
+        <div class="modal-name" id="modal-name">${c.name}</div>
+        <div class="modal-meta">${c.role} · ${c.location} · ★ ${c.rating}</div>
+      </div>
+    </div>
+    <div class="modal-tags" aria-label="Specialities">
+      ${c.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+    </div>
+    <div class="modal-avail-title">Availability — June</div>
+    <div class="modal-avail-row" role="list">${avail}</div>
+    <div class="modal-price-row">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--mid);margin-bottom:4px">Starting from</div>
+        <div class="modal-price">${c.price}<small>/day</small></div>
+      </div>
+      <div style="text-align:right">
+        <div class="modal-respond">● Responds within 15 min</div>
+        <div class="modal-jobs">${c.projects} completed jobs</div>
+      </div>
+    </div>
+    <button class="modal-book-btn" id="mbtn-${id}" onclick="confirmModal(${id})">SEND BOOKING REQUEST</button>
+    <div class="book-success" id="msuccess-${id}" role="alert">
+      ✓ Booking request sent! ${c.name} will respond within 15 minutes.
+    </div>
+    <button class="modal-view-btn" onclick="closeModal();openProfile(${id})">VIEW FULL PROFILE →</button>`;
+
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal').focus();
+}
+
+function confirmModal(id) {
+  document.getElementById('mbtn-' + id).style.display = 'none';
+  document.getElementById('msuccess-' + id).style.display = 'block';
+  showToast(`✓ Booking sent to ${creators[id].name}!`);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+// Close modal on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ─── CONTACT FORM ───────────────────────────
+function submitContact() {
+  const name = document.getElementById('cf-name').value;
+  if (!name.trim()) { showToast('Please enter your name.'); return; }
+  showToast("✓ Message sent! We'll get back to you within 2 hours.");
+  ['cf-name','cf-email','cf-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+// ─── EMERGENCY ──────────────────────────────
+function handleEmergency() {
+  showToast('⚡ Emergency hire posted! Notifying 12 nearby creators…');
+}
+
+// ─── STATS OBSERVER ─────────────────────────
+(function() {
+  const strip = document.querySelector('.stats-strip');
+  if (!strip) return;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { animateCounters(); obs.disconnect(); }
+  }, { threshold: 0.3 });
+  obs.observe(strip);
+})();
+
+// ─── INIT ────────────────────────────────────
+buildHomeGrid();
+buildTestimonials();
+buildBrowseGrid(creators);
+initReveal();
+</script>
+</body>
+</html>
